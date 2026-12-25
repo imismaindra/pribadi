@@ -1,29 +1,15 @@
 <header>
-    <div class="container">
-        <nav>
-            <a href="{{ url('/') }}" class="brand magnetic">
-                MI.
-            </a>
-
-            <div class="nav-right">
-
-                <div class="nav-links">
-                    <a href="#work">Work</a>
-                    <a href="#about">About</a>
-                    <a href="#stack">Stack</a>
-                    <a href="#experience">Experience</a>
-                    <a href="#contact">Contact</a>
-                </div>
-
-                <button
-                    class="theme magnetic"
-                    id="themeToggle"
-                    aria-label="Toggle dark mode"
-                >
-                    ◐
-                </button>
-
-            </div>
-        </nav>
-    </div>
+    <nav aria-label="Main">
+        <a href="{{ route('home') }}" class="brand" aria-label="Maulana Ismaindra home">MI<span></span></a>
+        <div id="navigation">
+            @foreach (['Work', 'About', 'Stack', 'Experience'] as $label)
+                <a href="{{ route('home', [], false) }}#{{ strtolower($label) }}">{{ $label }}</a>
+            @endforeach
+        </div>
+        <div class="actions">
+            <a class="link" href="{{ route('home', [], false) }}#contact">Get in touch ↗</a>
+            <button id="themeToggle" hidden aria-label="Dark mode" aria-pressed="false"><span></span></button>
+            <button id="menuToggle" hidden aria-label="Menu" aria-controls="navigation" aria-expanded="false"><span></span></button>
+        </div>
+    </nav>
 </header>

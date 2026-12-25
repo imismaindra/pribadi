@@ -13,8 +13,18 @@ Route::get('/', function () {
     $projects = Project::orderBy('sort_order')->get();
 
     return view('home', compact('featuredProjects', 'projects'));
-});
+})->name('home');
 
+Route::get('/projects/{project:slug}', function (Project $project) {
+    return view('project', ['caseStudy' => $project]);
+})->name('projects.show');
+
+Route::get('/sitemap.xml', function () {
+    $projects = Project::orderBy('slug')->get(['slug']);
+
+    return response()->view('sitemap', compact('projects'))
+        ->header('Content-Type', 'application/xml; charset=UTF-8');
+});
 
 Route::get('/admin/login', function () {
     return view('admin.login');

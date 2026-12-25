@@ -5,6 +5,14 @@
 
     RewriteEngine On
 
+    # Normalize only the public domain. Keep local and preview hosts unchanged.
+    RewriteCond %{HTTP_HOST} ^www\.ismaindra\.web\.id(:[0-9]+)?$ [NC]
+    RewriteRule ^ https://ismaindra.web.id%{REQUEST_URI} [R=301,L,NE]
+
+    RewriteCond %{HTTP_HOST} ^ismaindra\.web\.id(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://ismaindra.web.id%{REQUEST_URI} [R=301,L,NE]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

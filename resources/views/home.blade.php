@@ -1,214 +1,75 @@
 @extends('layouts.app')
 
-@section('title', 'Maulana Ismaindra — Full-Stack Developer')
-
 @section('content')
-
-<div class="container">
-
-    {{-- HERO --}}
-   <div class="container">
-      <div class="eyebrow mono">
-        <span>Portfolio / 2026</span>
-        <span>Full-Stack Developer</span>
-      </div>
-
-      <section class="hero">
-        <div class="hero-copy reveal">
-          <div class="hero-number mono">01 — Introduction</div>
-
-          <h1>
-            <span>MAULANA</span>
-            <span><em>ISMAINDRA</em></span>
-          </h1>
-
-          <p class="hero-description">
-            I design, develop, and maintain
-            <strong>websites and web-based systems</strong>
-            built for real-world use — from content platforms
-            and academic systems to commerce and internal tools.
-          </p>
-        </div>
-
-        <div class="portrait-wrap reveal">
-          <div class="portrait">
-            <!-- Dummy portrait. Replace this URL later with your real photo. -->
-            <img
-              src="{{ asset('images/profile.webp') }}"
-              alt="Maulana Ismaindra Portrait"
-            />
-            <div class="portrait-label mono">Portrait / Placeholder</div>
-          </div>
-
-          <div class="portrait-index mono">INDONESIA / 2026</div>
-
-          <div class="availability mono">
-            <span><i class="dot"></i>Available for selected projects</span>
-            <span>↘</span>
-          </div>
-        </div>
-      </section>
-
-      <div class="index reveal">
-        <div class="index-title mono">Currently working with</div>
-        <div class="stack-list">
-          <span>Laravel</span>
-          <span>Next.js</span>
-          <span>React</span>
-          <span>Node.js</span>
-          <span>MySQL</span>
-          <span>Prisma</span>
-          <span>Tailwind</span>
-          <span>JavaScript</span>
-        </div>
-      </div>
-
-      <!-- WORK -->
-      <section id="work">
-        <div class="section-head reveal">
-          <div class="section-number mono">02 — Selected Work</div>
-          <h2 class="section-title">Things I <em>build.</em></h2>
-        </div>
-
-        <div class="featured">
-
-            @foreach($featuredProjects as $index => $project)
-
-                <article class="project reveal">
-
-                    <div class="project-meta mono">
-                        {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}<br><br>
-                        {{ $project->year }}<br>
-                        {{ strtoupper($project->category) }}
-                    </div>
-
-                    <div class="project-main">
-
-                        <div class="project-top">
-                            <h3>{{ $project->title }}</h3>
-
-                            <div class="project-type mono">
-                                {{ $project->category }}
-                            </div>
-                        </div>
-
-                        @if($project->thumbnail)
-                            <a
-                                href="{{ $project->live_url ?? '#' }}"
-                                class="project-image magnetic"
-                                @if($project->live_url) target="_blank" @endif
-                            >
-                                <img
-                                    src="{{ asset('storage/' . $project->thumbnail) }}"
-                                    alt="{{ $project->title }}"
-                                >
-                            </a>
-                        @endif
-
-                        <div class="project-caption mono">
-
-                            <span>
-                                {{ implode(' · ', $project->technologies ?? []) }}
-                            </span>
-
-                            @if($project->live_url)
-                                <span>Visit website ↗</span>
-                            @else
-                                <span>View case study ↗</span>
-                            @endif
-
-                        </div>
-
-                    </div>
-
-                </article>
-
-            @endforeach
-
-        </div>
-      </section>
-
-      <!-- ARCHIVE -->
-      <section>
-        <div class="section-head reveal">
-          <div class="section-number mono">03 — Archive</div>
-          <h2 class="section-title">More <em>work.</em></h2>
-        </div>
-
-        <div class="archive reveal">
-
-          @foreach($projects->where('featured', false) as $project)
-
-              <a
-                  class="archive-row"
-                  href="{{ $project->live_url ?? '#' }}"
-                  @if($project->live_url)
-                      target="_blank"
-                      rel="noopener noreferrer"
-                  @endif
-              >
-                  <span class="archive-year mono">
-                      {{ $project->year ?? '—' }}
-                  </span>
-
-                  <span class="archive-name">
-                      {{ $project->title }}
-                  </span>
-
-                  <span class="archive-type mono">
-                      {{ strtoupper($project->category) }}
-                  </span>
-
-                  <span class="archive-arrow">
-                      ↗
-                  </span>
-              </a>
-
-          @endforeach
-
-      </div>
-      </section>
-
-      <!-- ABOUT -->
-      <section id="about">
-        <div class="section-head reveal">
-          <div class="section-number mono">04 — About</div>
-          <h2 class="section-title">Not just <em>web pages.</em></h2>
-        </div>
-
-        <div class="about-grid">
-          <div class="mono section-number">Profile</div>
-
-          <div class="about-content reveal">
-            <p class="about-lead">
-              I build <em>digital systems</em> that solve practical problems.
-            </p>
-
-            <div class="about-text">
-              <p>
-                My focus is full-stack development — turning ideas,
-                workflows, and business requirements into usable web
-                applications.
-              </p>
-
-              <p>
-                I care about the parts that are often invisible:
-                authentication, data flow, maintainability, performance,
-                responsive interfaces, and the experience after launch.
-              </p>
+    <section class="hero">
+        <div class="intro">
+            <p class="mono role">Full-stack developer &nbsp;/&nbsp; Indonesia</p>
+            <h1>Maulana <em>Ismaindra.</em></h1>
+            <p class="summary">I build websites and web applications,<br> from digital publications to academic systems.</p>
+            <div class="links">
+                <a class="link" href="#work">Selected work ↓</a>
+                <a class="link" href="https://github.com/imismaindra" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
-          </div>
         </div>
-      </section>
-
-      <!-- STACK -->
-      <section id="stack">
-        <div class="section-head reveal">
-          <div class="section-number mono">05 — Technology</div>
-          <h2 class="section-title">The <em>stack.</em></h2>
+        <div class="portrait">
+            <img src="{{ asset('images/profile.webp') }}" width="900" height="1350" alt="Maulana Ismaindra" fetchpriority="high">
         </div>
+    </section>
 
-        <div class="tech-grid reveal">
+    <section id="work">
+        <h2>Selected work <sup>({{ sprintf('%02d', $featuredProjects->count()) }})</sup></h2>
+        @forelse ($featuredProjects as $project)
+            @php($detail = route('projects.show', $project->slug))
+            <article class="project">
+                @if ($project->thumbnail)
+                    <a class="preview" href="{{ $detail }}">
+                        <img src="{{ asset('storage/'.$project->thumbnail) }}" alt="{{ $project->title }}" loading="lazy" decoding="async">
+                    </a>
+                @endif
+                <div class="project-info">
+                    <p class="mono">{{ sprintf('%02d', $loop->iteration) }} / {{ $project->category }}</p>
+                    <h3><a href="{{ $detail }}">{{ $project->title }} ↗</a></h3>
+                    <p class="tools">{{ implode('   /   ', $project->technologies ?? []) }}</p>
+                    <div class="project-links">
+                        <a class="link" href="{{ $detail }}">View case study</a>
+                        @if ($project->live_url)
+                            <a class="link" href="{{ $project->live_url }}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>
+                        @endif
+                    </div>
+                </div>
+            </article>
+        @empty
+            <p>For recent work, <a class="link" href="#contact">get in touch ↗</a></p>
+        @endforelse
+    </section>
+
+    @if ($projects->where('featured', false)->isNotEmpty())
+        <section class="archive">
+            <h2>More work</h2>
+            @foreach ($projects->where('featured', false) as $project)
+                <div class="archive-row">
+                    <span class="mono">{{ $project->year ?? '—' }}</span>
+                    <a href="{{ route('projects.show', $project->slug) }}">{{ $project->title }}</a>
+                    <span class="mono">{{ $project->category }}</span>
+                    <a href="{{ $project->live_url ?: route('projects.show', $project->slug) }}"
+                       aria-label="{{ $project->live_url ? 'Visit website' : 'View case study' }} — {{ $project->title }}"
+                       @if ($project->live_url) target="_blank" rel="noopener noreferrer" @endif>↗</a>
+                </div>
+            @endforeach
+        </section>
+    @endif
+
+    <section id="about" class="split">
+        <h2>About</h2>
+        <div>
+            <p class="lead">I build <em>digital systems</em> that solve practical problems.</p>
+            <p>As a full-stack developer, I work on everything from responsive interfaces to authentication and data flow. I also maintain the applications after launch.</p>
+        </div>
+    </section>
+
+    <section id="stack" class="split">
+        <h2>Stack</h2>
+        <div class="tech-grid">
           <div class="tech-row">
             <h3>01 / Frontend</h3>
             <div class="tech-items">
@@ -261,12 +122,8 @@
 
       <!-- EXPERIENCE -->
       <section id="experience">
-        <div class="section-head reveal">
-          <div class="section-number mono">06 — Experience</div>
-          <h2 class="section-title">Where I've <em>worked.</em></h2>
-        </div>
-
-        <div class="timeline reveal">
+        <h2>Experience</h2>
+        <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-date mono">2021 — 2023</div>
             <div>
@@ -305,30 +162,17 @@
         </div>
       </section>
 
-      <!-- CONTACT -->
-      <section id="contact" class="contact">
-        <div class="contact-box reveal">
-          <div class="mono section-number">07 — Contact</div>
 
-          <h2 class="contact-title">
-            Have a system<br>
-            worth <em>building?</em>
-          </h2>
-
-          <div class="contact-bottom">
-            <a class="email magnetic" href="mailto:hello@ismaindra.web.id">
-              hello@ismaindra.web.id ↗
-            </a>
-
-            <div class="socials mono">
-              <a href="https://github.com/imismaindra" target="_blank">GitHub</a>
-              <a href="https://www.linkedin.com/in/ismaindra/" target="_blank">LinkedIn</a>
-              <a href="https://www.instagram.com/imismaindra/" target="_blank">Instagram</a>
+    <section id="contact">
+        <p class="mono role">Available for selected projects</p>
+        <h2>Get in <em>touch.</em></h2>
+        <div class="contact-row">
+            <a class="link" href="mailto:hello@ismaindra.web.id">hello@ismaindra.web.id ↗</a>
+            <div class="links">
+                <a href="https://github.com/imismaindra">GitHub</a>
+                <a href="https://www.linkedin.com/in/ismaindra/">LinkedIn</a>
+                <a href="https://www.instagram.com/imismaindra/">Instagram</a>
             </div>
-          </div>
         </div>
-      </section>
-
-</div>
-
+    </section>
 @endsection

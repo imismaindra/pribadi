@@ -1,4 +1,4 @@
- <footer class="mono">
-    <span>© 2026 Maulana Ismaindra</span>
-    <span>Designed &amp; built with intent.</span>
+<footer class="mono">
+    <span>© {{ now()->year }} Maulana Ismaindra</span>
+    <a href="#top">Back to top ↑</a>
 </footer>

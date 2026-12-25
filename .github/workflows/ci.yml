@@ -1,0 +1,44 @@
+name: Portfolio CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_sqlite, gd, mbstring, xml
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install Laravel dependencies
+        run: |
+          cp .env.example .env
+          composer validate --no-check-publish
+          composer install --no-interaction --prefer-dist --no-progress
+          php artisan key:generate
+      - name: Build frontend
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+      - name: Test application
+        env:
+          APP_ENV: testing
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+        run: php artisan test

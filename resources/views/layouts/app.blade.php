@@ -4,30 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>
-        @yield('title', 'Maulana Ismaindra — Full-Stack Developer')
-    </title>
+    @include('partials.seo')
 
-    <meta name="description" content="@yield('description', 'Maulana Ismaindra — Full-Stack Developer. I design, develop, and maintain websites and web-based systems built for real-world use.')">
-
-    <link rel="canonical" href="{{ url()->current() }}">
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="ismaindra.web.id">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('title', 'Maulana Ismaindra — Full-Stack Developer')">
-    <meta property="og:description" content="@yield('description', 'Maulana Ismaindra — Full-Stack Developer. I design, develop, and maintain websites and web-based systems built for real-world use.')">
-    <meta property="og:image" content="{{ asset('images/og-image.jpg') }}">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Maulana Ismaindra — Full-Stack Developer">
-
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="@yield('title', 'Maulana Ismaindra — Full-Stack Developer')">
-    <meta name="twitter:description" content="@yield('description', 'Maulana Ismaindra — Full-Stack Developer. I design, develop, and maintain websites and web-based systems built for real-world use.')">
-    <meta name="twitter:image" content="{{ asset('images/og-image.jpg') }}">
-
-    <meta name="theme-color" content="#101417">
+    <meta name="theme-color" content="#fcf9f4">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/dm-sans-latin-standard-normal.woff2') }}">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/playfair-display-latin-wght-italic.woff2') }}">
+    <script>
+        try {
+            if (localStorage.getItem('portfolio-theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        } catch {}
+    </script>
 
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('favicon-32x32.png') }}">
@@ -38,10 +26,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body>
-
-    <div class="cursor"></div>
-    <div class="cursor-dot"></div>
+<body id="top">
 
     @include('partials.navbar')
 

@@ -33,13 +33,13 @@ class ProjectController extends Controller
             'description' => ['required', 'string'],
             'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'technologies' => ['nullable', 'string'],
-            'github_url' => ['nullable', 'url', 'max:255'],
-            'live_url' => ['nullable', 'url', 'max:255'],
+            'github_url' => ['nullable', 'url:http,https', 'max:255'],
+            'live_url' => ['nullable', 'url:http,https', 'max:255'],
             'featured' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
 
-        $slug = Str::slug($request->title);
+        $slug = Str::slug($request->title) ?: 'project';
         $originalSlug = $slug;
         $count = 1;
 
@@ -90,23 +90,11 @@ class ProjectController extends Controller
             'description' => ['required', 'string'],
             'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
             'technologies' => ['nullable', 'string'],
-            'github_url' => ['nullable', 'url', 'max:255'],
-            'live_url' => ['nullable', 'url', 'max:255'],
+            'github_url' => ['nullable', 'url:http,https', 'max:255'],
+            'live_url' => ['nullable', 'url:http,https', 'max:255'],
             'featured' => ['nullable', 'boolean'],
             'sort_order' => ['nullable', 'integer', 'min:0'],
         ]);
-
-        $slug = Str::slug($request->title);
-        $originalSlug = $slug;
-        $count = 1;
-
-        while (
-            Project::where('slug', $slug)
-                ->where('id', '!=', $project->id)
-                ->exists()
-        ) {
-            $slug = $originalSlug . '-' . $count++;
-        }
 
         if ($request->hasFile('thumbnail')) {
 
@@ -122,7 +110,6 @@ class ProjectController extends Controller
 
         $project->update([
             'title' => $validated['title'],
-            'slug' => $slug,
             'category' => $validated['category'],
             'year' => $validated['year'] ?? null,
             'description' => $validated['description'],
