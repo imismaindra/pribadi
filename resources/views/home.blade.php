@@ -12,7 +12,41 @@
             </div>
         </div>
         <div class="portrait">
-            <img src="{{ asset('images/profile.webp') }}" width="900" height="1350" alt="Maulana Ismaindra" fetchpriority="high">
+            {{-- Trace the portrait inside its original black border at any display size. --}}
+            <svg width="0" height="0" aria-hidden="true" focusable="false">
+                <clipPath id="portraitClip" clipPathUnits="objectBoundingBox">
+                    <path d="M0.32069 0.15824
+                        C0.32317 0.13594 0.33680 0.09876 0.35415 0.06654
+                        Q0.36902 0.04424 0.39257 0.03061
+                        L0.42354 0.02441
+                        Q0.45700 0.01078 0.47559 0.01326
+                        Q0.50905 0.01698 0.52515 0.03061
+                        L0.57224 0.06283
+                        Q0.58340 0.07274 0.59207 0.09628
+                        Q0.58835 0.10991 0.59331 0.13098
+                        Q0.58835 0.14957 0.57100 0.16691
+                        L0.56605 0.21772
+                        Q0.54870 0.24870 0.55489 0.27844
+                        L0.59455 0.32553
+                        Q0.61809 0.32429 0.63296 0.32677
+                        Q0.69120 0.34164 0.71599 0.35403
+                        Q0.73457 0.36270 0.73829 0.40855
+                        Q0.75192 0.52379 0.73953 0.56840
+                        L0.71846 0.63160
+                        Q0.72094 0.64895 0.70979 0.66134
+                        L0.71351 0.69727
+                        L0.23891 0.69727
+                        Q0.21784 0.59318 0.25378 0.41227
+                        Q0.25874 0.38005 0.29343 0.36766
+                        L0.37522 0.34411
+                        Q0.41487 0.33544 0.43594 0.31314
+                        L0.42850 0.28463
+                        Q0.40248 0.26109 0.38265 0.22020
+                        L0.36654 0.19665
+                        Q0.33185 0.20161 0.32069 0.15824 Z"/>
+                </clipPath>
+            </svg>
+            <img src="{{ asset('images/portrait-ismaindra.png') }}" width="1280" height="1280" alt="Maulana Ismaindra" fetchpriority="high">
         </div>
     </section>
 

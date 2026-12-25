@@ -15,7 +15,7 @@
         'name' => 'Maulana Ismaindra',
         'url' => $home,
         'jobTitle' => 'Full-Stack Developer',
-        'image' => $origin.'/images/profile.webp',
+        'image' => $origin.'/images/portrait-ismaindra.png',
         'knowsAbout' => ['Laravel', 'PHP', 'React', 'Next.js', 'MySQL', 'JavaScript'],
         'sameAs' => [
             'https://github.com/imismaindra',
