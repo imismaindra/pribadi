@@ -6,11 +6,14 @@ use Illuminate\Support\Facades\Route;
 use App\Models\Project;
 
 Route::get('/', function () {
-    $featuredProjects = Project::where('featured', true)
-        ->orderBy('sort_order')
-        ->get();
-
-    $projects = Project::orderBy('sort_order')->get();
+    $projects = Project::orderBy('sort_order')->orderBy('id')->get();
+    $selectedSlugs = ['siakad-sma', 'website-cms-dan-profile-sekolah'];
+    $featuredProjects = collect($selectedSlugs)
+        ->map(fn (string $slug) => $projects->firstWhere('slug', $slug))
+        ->filter()
+        ->concat($projects->where('featured', true))
+        ->unique('id')
+        ->take(2);
 
     return view('home', compact('featuredProjects', 'projects'));
 })->name('home');

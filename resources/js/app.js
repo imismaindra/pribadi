@@ -45,3 +45,36 @@ function setupPortfolio() {
 }
 
 setupPortfolio();
+
+const servicesTrack = document.querySelector("#services-track");
+const servicesControls = document.querySelector(".services-controls");
+
+if (servicesTrack && servicesControls) {
+    const [previous, next] = servicesControls.querySelectorAll("button");
+    const position = servicesControls.querySelector('[role="status"]');
+    const count = servicesTrack.children.length;
+    const currentSlide = () => Math.round(servicesTrack.scrollLeft / servicesTrack.clientWidth);
+
+    function updateServicesControls() {
+        const current = currentSlide();
+        const label = `${current + 1} / ${count}`;
+        if (position.textContent !== label) position.textContent = label;
+        previous.setAttribute("aria-disabled", String(current === 0));
+        next.setAttribute("aria-disabled", String(current === count - 1));
+    }
+
+    function moveService(direction) {
+        const target = currentSlide() + direction;
+        if (target >= 0 && target < count) {
+            servicesTrack.scrollTo({ left: target * servicesTrack.clientWidth });
+        }
+    }
+
+    servicesTrack.classList.add("is-slider");
+    servicesControls.hidden = false;
+    previous.addEventListener("click", () => moveService(-1));
+    next.addEventListener("click", () => moveService(1));
+    servicesTrack.addEventListener("scroll", updateServicesControls, { passive: true });
+    window.addEventListener("resize", updateServicesControls);
+    updateServicesControls();
+}

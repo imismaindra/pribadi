@@ -3,12 +3,12 @@
 @section('content')
     <section class="hero">
         <div class="intro">
-            <p class="mono role">Full-stack developer &nbsp;/&nbsp; Indonesia</p>
-            <h1>Maulana <em>Ismaindra.</em></h1>
-            <p class="summary">I build websites and web applications,<br> from digital publications to academic systems.</p>
+            <p class="mono role">Maulana Ismaindra / Full-stack developer</p>
+            <h1>Website dan<br>sistem untuk <em>bisnis Anda.</em></h1>
+            <p class="summary">Saya membantu bisnis, sekolah, dan organisasi membuat website dan aplikasi sesuai kebutuhan.</p>
             <div class="links">
-                <a class="link" href="#work">Selected work ↓</a>
-                <a class="link" href="https://github.com/imismaindra" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a class="button-primary" href="#contact">Diskusikan proyek ↗</a>
+                <a class="link" href="#work">Lihat proyek ↓</a>
             </div>
         </div>
         <div class="portrait">
@@ -50,38 +50,73 @@
         </div>
     </section>
 
-    <section id="work">
-        <h2>Selected work <sup>({{ sprintf('%02d', $featuredProjects->count()) }})</sup></h2>
-        @forelse ($featuredProjects as $project)
-            @php($detail = route('projects.show', $project->slug))
-            <article class="project">
-                @if ($project->thumbnail)
-                    <a class="preview" href="{{ $detail }}">
-                        <img src="{{ asset('storage/'.$project->thumbnail) }}" alt="{{ $project->title }}" loading="lazy" decoding="async">
-                    </a>
-                @endif
-                <div class="project-info">
-                    <p class="mono">{{ sprintf('%02d', $loop->iteration) }} / {{ $project->category }}</p>
-                    <h3><a href="{{ $detail }}">{{ $project->title }} ↗</a></h3>
-                    <p class="tools">{{ implode('   /   ', $project->technologies ?? []) }}</p>
-                    <div class="project-links">
-                        <a class="link" href="{{ $detail }}">View case study</a>
-                        @if ($project->live_url)
-                            <a class="link" href="{{ $project->live_url }}" target="_blank" rel="noopener noreferrer">Visit website ↗</a>
-                        @endif
-                    </div>
-                </div>
-            </article>
-        @empty
-            <p>For recent work, <a class="link" href="#contact">get in touch ↗</a></p>
-        @endforelse
+    <section id="services" aria-labelledby="services-heading">
+        <div class="services-header">
+            <h2 id="services-heading">Layanan</h2>
+            <div class="services-controls" hidden>
+                <span class="mono" role="status" aria-atomic="true"></span>
+                <button type="button" aria-label="Slide layanan sebelumnya" aria-controls="services-track">←</button>
+                <button type="button" aria-label="Slide layanan berikutnya" aria-controls="services-track">→</button>
+            </div>
+        </div>
+        <div class="services-track" id="services-track">
+            <div class="services-slide">
+                <div><h3>Website profil</h3><p>Untuk bisnis, sekolah, dan organisasi.</p></div>
+                <div><h3>CMS dan portal</h3><p>Kelola konten dan publikasi dengan mudah.</p></div>
+                <div><h3>Sistem internal</h3><p>Aplikasi sesuai alur kerja tim Anda.</p></div>
+            </div>
+            <div class="services-slide">
+                <div><h3>Landing page</h3><p>Halaman untuk promosi produk, jasa, atau acara.</p></div>
+                <div><h3>Sistem akademik</h3><p>Kelola data dan proses akademik sekolah atau kampus.</p></div>
+                <div><h3>Toko online</h3><p>Tampilkan katalog produk dan kelola pesanan dalam satu tempat.</p></div>
+            </div>
+            <div class="services-slide">
+                <div><h3>Integrasi API</h3><p>Hubungkan website dengan aplikasi atau layanan yang sudah Anda gunakan.</p></div>
+                <div><h3>Redesign website</h3><p>Perbarui tampilan dan navigasi situs, termasuk pengalaman di ponsel.</p></div>
+                <div><h3>Pemeliharaan website</h3><p>Bantu perbarui konten, perbaiki bug, dan rawat situs setelah peluncuran.</p></div>
+            </div>
+        </div>
     </section>
 
-    @if ($projects->where('featured', false)->isNotEmpty())
-        <section class="archive">
-            <h2>More work</h2>
-            @foreach ($projects->where('featured', false) as $project)
-                <div class="archive-row">
+    @php($otherProjects = $projects->diff($featuredProjects))
+    <section id="work">
+        <div class="work-heading">
+            <h2>Proyek pilihan</h2>
+            @if ($otherProjects->isNotEmpty())
+                <a class="link" href="#project-archive">Lihat proyek lain ↓</a>
+            @endif
+        </div>
+        <div class="work-grid">
+            @forelse ($featuredProjects as $project)
+                @php($detail = route('projects.show', $project->slug))
+                <article class="project">
+                    @if ($project->thumbnail)
+                        <a class="preview" href="{{ $detail }}">
+                            <img src="{{ asset('storage/'.$project->thumbnail) }}" alt="{{ $project->title }}" loading="lazy" decoding="async">
+                        </a>
+                    @endif
+                    <div class="project-info">
+                        <h3><a href="{{ $detail }}">{{ $project->title }}</a></h3>
+                        <p>{{ Str::limit(Str::squish($project->description), 135) }}</p>
+                        <div class="project-links">
+                            <a class="link" href="{{ $detail }}">Lihat studi kasus ↗</a>
+                            @if ($project->live_url)
+                                <a class="link" href="{{ $project->live_url }}" target="_blank" rel="noopener noreferrer">Buka situs ↗</a>
+                            @endif
+                        </div>
+                    </div>
+                </article>
+            @empty
+                <p><a class="link" href="#contact">Tanyakan contoh proyek ↗</a></p>
+            @endforelse
+        </div>
+    </section>
+
+    @if ($otherProjects->isNotEmpty())
+        <section id="project-archive" class="archive">
+            <h2>Proyek lainnya</h2>
+            @foreach ($otherProjects as $project)
+              <div class="archive-row">
                     <span class="mono">{{ $project->year ?? '—' }}</span>
                     <a href="{{ route('projects.show', $project->slug) }}">{{ $project->title }}</a>
                     <span class="mono">{{ $project->category }}</span>
@@ -94,15 +129,15 @@
     @endif
 
     <section id="about" class="split">
-        <h2>About</h2>
+        <h2>Tentang</h2>
         <div>
-            <p class="lead">I build <em>digital systems</em> that solve practical problems.</p>
-            <p>As a full-stack developer, I work on everything from responsive interfaces to authentication and data flow. I also maintain the applications after launch.</p>
+            <p class="lead">Saya membangun <em>sistem digital</em> untuk kebutuhan sehari-hari.</p>
+            <p>Saya menangani pengembangan dari antarmuka hingga autentikasi dan pengelolaan data, serta membantu pemeliharaan setelah aplikasi diluncurkan.</p>
         </div>
     </section>
 
     <section id="stack" class="split">
-        <h2>Stack</h2>
+        <h2>Teknologi</h2>
         <div class="tech-grid">
           <div class="tech-row">
             <h3>01 / Frontend</h3>
@@ -156,7 +191,7 @@
 
       <!-- EXPERIENCE -->
       <section id="experience">
-        <h2>Experience</h2>
+        <h2>Pengalaman</h2>
         <div class="timeline">
           <div class="timeline-item">
             <div class="timeline-date mono">2021 — 2023</div>
@@ -165,8 +200,7 @@
               <div class="timeline-place">PT. Universal Big Data</div>
             </div>
             <p class="timeline-desc">
-              Developed web applications, chatbot systems, and internal
-              digital tools. Also involved in chatbot training and implementation.
+              Mengembangkan aplikasi web, chatbot, dan alat internal, serta terlibat dalam pelatihan dan implementasi chatbot.
             </p>
           </div>
 
@@ -177,8 +211,7 @@
               <div class="timeline-place">ITATS</div>
             </div>
             <p class="timeline-desc">
-              Building academic and independent software projects while
-              exploring full-stack development, system design, and product-oriented development.
+              Mengerjakan proyek perangkat lunak akademik dan mandiri dengan fokus pada pengembangan full-stack dan perancangan sistem.
             </p>
           </div>
 
@@ -189,24 +222,18 @@
               <div class="timeline-place">Indonesia</div>
             </div>
             <p class="timeline-desc">
-              Developing websites, management systems, content platforms,
-              and digital products for practical use.
+              Mengembangkan website, sistem manajemen, dan platform konten untuk kebutuhan sehari-hari.
             </p>
           </div>
         </div>
       </section>
 
 
-    <section id="contact">
-        <p class="mono role">Available for selected projects</p>
-        <h2>Get in <em>touch.</em></h2>
-        <div class="contact-row">
+    <section id="contact" class="contact-panel">
+        <h2>Punya <em>proyek?</em></h2>
+        <div>
+            <p>Ceritakan kebutuhan Anda dan apa yang ingin dibuat.</p>
             <a class="link" href="mailto:hello@ismaindra.web.id">hello@ismaindra.web.id ↗</a>
-            <div class="links">
-                <a href="https://github.com/imismaindra">GitHub</a>
-                <a href="https://www.linkedin.com/in/ismaindra/">LinkedIn</a>
-                <a href="https://www.instagram.com/imismaindra/">Instagram</a>
-            </div>
         </div>
     </section>
 @endsection

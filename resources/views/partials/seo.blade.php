@@ -8,7 +8,7 @@
         : 'Maulana Ismaindra | Full-Stack Laravel Developer';
     $description = isset($caseStudy)
         ? ($projectMetadata['description'] ?? Str::limit(Str::squish(strip_tags($caseStudy->description)), 157))
-        : 'Maulana Ismaindra is a full-stack developer based in Indonesia, building Laravel websites, academic systems, CMS platforms, and custom web applications.';
+        : 'Maulana Ismaindra membantu bisnis, sekolah, dan organisasi membuat website profil, CMS, dan aplikasi web sesuai kebutuhan.';
     $image = !empty($caseStudy->thumbnail) ? $origin.'/storage/'.$caseStudy->thumbnail : $origin.'/images/og-image.jpg';
     $person = [
         '@type' => 'Person',
