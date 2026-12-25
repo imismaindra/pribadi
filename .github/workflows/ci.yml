@@ -1,4 +1,4 @@
-name: Portfolio CI
+name: Portfolio CI/CD
 
 on:
   push:
@@ -36,9 +36,53 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm run build
+          git diff --exit-code -- public/build/manifest.json
       - name: Test application
         env:
           APP_ENV: testing
           DB_CONNECTION: sqlite
           DB_DATABASE: ':memory:'
         run: php artisan test
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency: cpanel-production
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Publish verified revision
+        id: publish
+        run: |
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo "Superseded by a newer push"
+            exit 0
+          fi
+          git push origin "$GITHUB_SHA:refs/heads/production"
+          echo "published=true" >> "$GITHUB_OUTPUT"
+      - name: Verify cPanel deployment
+        if: steps.publish.outputs.published == 'true'
+        run: |
+          site=https://ismaindra.web.id
+          for attempt in {1..36}; do
+            deployed=$(curl -fsS --max-time 6 "$site/deployed.txt?rev=$GITHUB_SHA&try=$attempt" || true)
+            if [[ "$deployed" == "$GITHUB_SHA" ]]; then
+              curl -fsS "$site/" -o "$RUNNER_TEMP/home.html"
+              grep -Fq 'application/ld+json' "$RUNNER_TEMP/home.html"
+              curl -fsS "$site/sitemap.xml" -o "$RUNNER_TEMP/sitemap.xml"
+              grep -Fq '<urlset' "$RUNNER_TEMP/sitemap.xml"
+              for asset in $(jq -r '.[] | select(.isEntry) | .file' public/build/manifest.json); do
+                curl -fsS "$site/build/$asset" -o "$RUNNER_TEMP/asset"
+                cmp "public/build/$asset" "$RUNNER_TEMP/asset"
+              done
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::Production did not report the expected commit"
+          exit 1
