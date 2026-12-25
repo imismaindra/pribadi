@@ -2,11 +2,12 @@
     $origin = config('seo.origin');
     $home = $origin.'/';
     $canonical = isset($caseStudy) ? $origin.route('projects.show', $caseStudy->slug, false) : $home;
+    $projectMetadata = isset($caseStudy) ? config('seo.projects')[$caseStudy->slug] ?? [] : [];
     $title = isset($caseStudy)
-        ? $caseStudy->title.' | Maulana Ismaindra'
+        ? ($projectMetadata['title'] ?? $caseStudy->title).' | Maulana Ismaindra'
         : 'Maulana Ismaindra | Full-Stack Laravel Developer';
     $description = isset($caseStudy)
-        ? Str::limit(Str::squish(strip_tags($caseStudy->description)), 160)
+        ? ($projectMetadata['description'] ?? Str::limit(Str::squish(strip_tags($caseStudy->description)), 157))
         : 'Maulana Ismaindra is a full-stack developer based in Indonesia, building Laravel websites, academic systems, CMS platforms, and custom web applications.';
     $image = !empty($caseStudy->thumbnail) ? $origin.'/storage/'.$caseStudy->thumbnail : $origin.'/images/og-image.jpg';
     $person = [

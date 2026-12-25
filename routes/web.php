@@ -16,7 +16,13 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/projects/{project:slug}', function (Project $project) {
-    return view('project', ['caseStudy' => $project]);
+    $previousProject = Project::where('id', '<', $project->id)->orderByDesc('id')->first(['title', 'slug']);
+    $nextProject = Project::where('id', '>', $project->id)->orderBy('id')->first(['title', 'slug']);
+
+    return view('project', [
+        'caseStudy' => $project,
+        'adjacentProjects' => array_filter([$previousProject, $nextProject]),
+    ]);
 })->name('projects.show');
 
 Route::get('/sitemap.xml', function () {

@@ -29,6 +29,9 @@ class SeoTest extends TestCase
             ->assertSee('https://example.org')
             ->assertDontSee('href="#"', false)->assertDontSee('Placeholder');
 
+        $this->get('/projects/campus')->assertOk()->assertSee('/projects/archive');
+        $this->get('/projects/archive')->assertOk()->assertSee('/projects/campus');
+
         $graph = $this->graph($home->getContent());
         $this->assertSame(['Person', 'WebSite', 'ProfilePage'], array_column($graph, '@type'));
         $this->assertSame($graph[0]['@id'], $graph[2]['mainEntity']['@id']);
@@ -56,6 +59,25 @@ class SeoTest extends TestCase
             ->assertDontSee($title, false);
         $this->assertSame($title, $this->graph($page->getContent())[2]['mainEntity']['name']);
         $this->get('/projects/missing')->assertNotFound();
+    }
+
+    public function test_project_search_snippet_can_be_updated_without_changing_its_url_or_heading(): void
+    {
+        config(['seo.projects.demo' => [
+            'title' => 'Short project title',
+            'description' => 'A description written for the search snippet.',
+        ]]);
+
+        Project::create([
+            'slug' => 'demo', 'title' => 'Original project heading', 'description' => 'Project details.',
+            'category' => 'Web',
+        ]);
+
+        $this->get('/projects/demo')->assertOk()
+            ->assertSee('<title>Short project title | Maulana Ismaindra</title>', false)
+            ->assertSee('content="A description written for the search snippet."', false)
+            ->assertSee('<h1 class="section-title">Original project heading</h1>', false)
+            ->assertSee('<link rel="canonical" href="https://ismaindra.web.id/projects/demo">', false);
     }
 
     public function test_login_is_excluded_from_search(): void
